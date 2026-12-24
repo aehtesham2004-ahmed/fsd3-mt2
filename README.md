@@ -44,6 +44,8 @@ Set `MONGODB_URI` in `backend/.env` before starting the API. The database is nam
 
 The root `render.yaml` describes a single web service that serves the built React app and Express API together. In Render, create a Blueprint from this GitHub repository and provide `MONGODB_URI` when prompted. Use a MongoDB Atlas URI with access allowed from Render; keep the URI in Render's environment settings and out of Git. Render builds the frontend and starts the API from the repository root.
 
+Live deployment: [CampusCare on Render](https://campuscare-r6d6.onrender.com)
+
 ## Student footer
 
 Replace `[Your Name]` and `[Your Roll Number]` in `frontend/src/App.jsx` with your details before submission. Do not put database credentials in the repository; keep them in `backend/.env` (ignored by Git).
