@@ -46,10 +46,6 @@ The root `render.yaml` describes a single web service that serves the built Reac
 
 Live deployment: [CampusCare on Render](https://campuscare-r6d6.onrender.com)
 
-## Student footer
-
-Replace `[Your Name]` and `[Your Roll Number]` in `frontend/src/App.jsx` with your details before submission. Do not put database credentials in the repository; keep them in `backend/.env` (ignored by Git).
-The API health endpoint is `GET /api/health`.
 
 ## Production build
 
