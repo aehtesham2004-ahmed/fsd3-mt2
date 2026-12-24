@@ -1,4 +1,4 @@
-const BASE = '/api/complaints';
+const BASE = `${import.meta.env.VITE_API_URL || ''}/api/complaints`;
 async function request(url, options) {
   const response = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...options });
   const data = await response.json().catch(() => ({}));
