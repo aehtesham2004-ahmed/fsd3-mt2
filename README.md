@@ -1,12 +1,14 @@
-# FSD3 MT2
+# CampusCare — Campus Facility Complaint Management
 
-Starter repository with a React + Vite frontend and a Node.js + Express backend using MongoDB through Mongoose.
+A full stack complaint tracker for campus facilities. Students can submit reports; the facilities team can search, filter, review, update, and delete them.
 
-## Requirements
+## Stack and requirements
 
 - Node.js 20 or newer
 - npm
 - MongoDB running locally or a MongoDB connection URI
+- React and Vite
+- Node.js, Express, MongoDB, and Mongoose
 
 ## Run locally
 
@@ -18,7 +20,29 @@ Copy-Item backend/.env.example backend/.env
 npm run dev
 ```
 
-Set `MONGODB_URI` in `backend/.env` before starting the API. The frontend runs at http://localhost:5173 and the API at http://localhost:3001.
+Set `MONGODB_URI` in `backend/.env` before starting the API. The database is named `CampusComplaintDB`; MongoDB creates its `complaints` collection when the first report is saved. The frontend runs at http://localhost:5173 and the API at http://localhost:3001.
+
+## Features
+
+- Dashboard with total, pending, in-progress, and resolved counts.
+- Complaint form with required student, contact, category, location, and description fields.
+- Complaint list with roll number search, category and status filters, details, status updates, and deletion.
+- Mongoose validation, timestamps, and Pending as the default status.
+
+## API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/complaints` | Submit a complaint |
+| GET | `/api/complaints` | List complaints (`rollNumber`, `category`, and `status` query filters) |
+| GET | `/api/complaints/:id` | Get complaint details |
+| PUT | `/api/complaints/:id` | Update complaint fields or status |
+| DELETE | `/api/complaints/:id` | Delete a complaint |
+| GET | `/api/dashboard` | Get complaint counts |
+
+## Student footer
+
+Replace `[Your Name]` and `[Your Roll Number]` in `frontend/src/App.jsx` with your details before submission. Do not put database credentials in the repository; keep them in `backend/.env` (ignored by Git).
 The API health endpoint is `GET /api/health`.
 
 ## Production build

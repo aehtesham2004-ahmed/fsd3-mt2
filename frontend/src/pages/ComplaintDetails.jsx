@@ -1,0 +1,10 @@
+import { useEffect, useState } from 'react';
+import StatusBadge from '../components/StatusBadge.jsx';
+export default function ComplaintDetails({ id, api, navigate, notify, refresh }) {
+  const [item, setItem] = useState(null); const [error, setError] = useState('');
+  useEffect(() => { api.get(id).then((d) => setItem(d.complaint || d)).catch((e) => setError(e.message)); }, [api, id, refresh]);
+  async function change(status) { try { const d = await api.update(id, { status }); setItem(d.complaint || d); notify(`Status changed to ${status}`); } catch (e) { setError(e.message); } }
+  if (error) return <><button className="back-link" onClick={() => navigate('complaints')}>← All complaints</button><div className="notice">{error}</div></>;
+  if (!item) return <div className="loading">Loading complaint…</div>;
+  return <><button className="back-link" onClick={() => navigate('complaints')}>← All complaints</button><div className="page-heading"><p className="eyebrow">COMPLAINT #{item._id.slice(-6).toUpperCase()}</p><h1>Report details</h1><p className="subhead">Submitted {new Date(item.createdAt).toLocaleString()}</p></div><section className="surface detail-surface"><div className="detail-top"><div><span className="category-tag">{item.category}</span><h2>{item.location}</h2></div><StatusBadge status={item.status}/></div><div className="detail-description"><p className="eyebrow">DESCRIPTION</p><p>{item.description}</p></div><div className="detail-grid"><div><small>STUDENT</small><b>{item.studentName}</b></div><div><small>ROLL NUMBER</small><b>{item.rollNumber}</b></div><div><small>EMAIL</small><b>{item.email}</b></div><div><small>LAST UPDATED</small><b>{new Date(item.updatedAt || item.createdAt).toLocaleString()}</b></div></div><div className="update-status"><div><b>Update status</b><p>Keep the student informed about progress.</p></div><div>{['Pending','In Progress','Resolved'].map((s)=><button key={s} disabled={s===item.status} className={`button ${s===item.status?'secondary':'status-action'}`} onClick={()=>change(s)}>{s===item.status?'Current: ':''}{s}</button>)}</div></div></section></>;
+}

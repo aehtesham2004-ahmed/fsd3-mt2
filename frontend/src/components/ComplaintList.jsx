@@ -1,0 +1,5 @@
+import StatusBadge from './StatusBadge.jsx';
+export default function ComplaintList({ items, onOpen, onDelete }) {
+  if (!items.length) return <div className="empty"><div>⌕</div><h3>No complaints found</h3><p>Try adjusting the filters or submit a new complaint.</p></div>;
+  return <div className="table-wrap"><table><thead><tr><th>COMPLAINT</th><th>STUDENT</th><th>CATEGORY</th><th>LOCATION</th><th>STATUS</th><th>DATE</th><th></th></tr></thead><tbody>{items.map((x) => <tr key={x._id} onClick={() => onOpen(x._id)}><td><b className="complaint-title">{x.description}</b><small>#{x._id.slice(-6).toUpperCase()}</small></td><td>{x.studentName}<small>{x.rollNumber}</small></td><td><span className="category-tag">{x.category}</span></td><td>{x.location}</td><td><StatusBadge status={x.status}/></td><td>{new Date(x.createdAt).toLocaleDateString()}</td><td><button className="icon-button delete" title="Delete complaint" onClick={(e) => { e.stopPropagation(); onDelete(x._id); }}>⌫</button></td></tr>)}</tbody></table></div>;
+}
