@@ -3,7 +3,7 @@ services:
     name: campuscare
     runtime: node
     plan: free
-    buildCommand: npm ci && npm ci --prefix frontend && npm ci --prefix backend && npm run build
+    buildCommand: npm ci && npm ci --include=dev --prefix frontend && npm ci --prefix backend && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
