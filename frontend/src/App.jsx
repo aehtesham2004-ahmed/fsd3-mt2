@@ -19,7 +19,7 @@ export default function App() {
       {page === 'complaints' && <Complaints api={complaintsApi} onOpen={open} refresh={refresh} notify={notify} />}
       {page === 'details' && <ComplaintDetails id={selected} api={complaintsApi} navigate={setPage} notify={notify} refresh={refresh} />}
     </main>
-    <footer className="site-footer"><span>CampusCare | Campus Facility Support</span><span className="student-id">Student: <b>[Your Name]</b> | Roll No: <b>[Your Roll Number]</b></span></footer>
+    <footer className="site-footer"><span>CampusCare | Campus Facility Support</span><span className="student-id">Student: <b>Aehtesham Ahmed</b> | Roll No: <b>2500320100110</b></span></footer>
     {toast && <div className="toast">{toast}</div>}
   </div>;
 }
